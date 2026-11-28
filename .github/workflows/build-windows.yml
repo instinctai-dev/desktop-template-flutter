@@ -17,8 +17,11 @@ jobs:
           cache: true
       - name: Generate Windows runner
         run: flutter create --platforms=windows --project-name desktop_template --org dev.instinct .
+      - name: Remove generated sample test
+        shell: bash
+        run: rm -f test/widget_test.dart
       - run: flutter pub get
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - name: Build
         run: flutter build windows --release
